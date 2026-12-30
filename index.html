@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Владислав Андрианов · HR-витрина</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#f4f6f9;--card:#ffffff;--soft:#eef2f7;--txt:#0f172a;--mut:#475569;
+  --brd:#dce3ec;--acc:#0284c7;--acc-bg:#e0f2fe;--acc-txt:#0369a1;
+  --ok:#059669;--ok-bg:#d1fae5;--warn-bg:#fef3c7;--warn-txt:#92400e;
+  --shadow:0 8px 24px rgba(15,23,42,.06)
+}
+html[data-theme="dark"]{
+  --bg:#0b1120;--card:#151f32;--soft:#1e293b;--txt:#f1f5f9;--mut:#94a3b8;
+  --brd:#293548;--acc:#38bdf8;--acc-bg:rgba(56,189,248,.14);--acc-txt:#7dd3fc;
+  --ok:#34d399;--ok-bg:rgba(52,211,153,.14);--warn-bg:rgba(251,191,36,.14);--warn-txt:#fcd34d;
+  --shadow:0 12px 28px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+  line-height:1.5;padding:14px 14px 92px;display:flex;justify-content:center
+}
+.app{width:100%;max-width:560px}
+.hero{
+  background:var(--card);border:1px solid var(--brd);border-radius:20px;
+  padding:18px;box-shadow:var(--shadow);margin-bottom:12px
+}
+.hero-top{display:flex;gap:14px;align-items:center}
+.hero img{width:60px;height:60px;border-radius:16px;object-fit:cover;border:2px solid var(--acc);flex-shrink:0}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+  color:var(--ok);background:var(--ok-bg);padding:3px 9px;border-radius:999px;margin-bottom:4px
+}
+.hero h1{margin:0;font-size:19px;line-height:1.22}
+.role{font-size:13px;color:var(--mut);margin-top:3px}
+.intro{margin:13px 0 0;font-size:14px;color:var(--txt)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.metric{background:var(--soft);border-radius:13px;padding:10px 12px}
+.metric b{display:block;font-size:16px;color:var(--acc-txt)}
+.metric span{font-size:12px;color:var(--mut)}
+.tabs{
+  position:sticky;top:8px;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:5px;background:var(--card);border:1px solid var(--brd);border-radius:14px;
+  padding:5px;box-shadow:var(--shadow);margin-bottom:12px
+}
+.tab{
+  border:none;background:transparent;color:var(--mut);font-size:12.5px;font-weight:600;
+  padding:9px 4px;border-radius:10px;cursor:pointer;transition:.15s
+}
+.tab.active{background:var(--acc);color:#fff}
+html[data-theme="dark"] .tab.active{color:#082f49}
+.pane{display:none;flex-direction:column;gap:11px}
+.pane.active{display:flex}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:16px;line-height:1.3}
+.card p{margin:0;font-size:13.8px;color:var(--mut)}
+.ba-row{margin-top:11px;display:flex;flex-direction:column;gap:7px;font-size:13.3px}
+.ba-item{padding:9px 11px;border-radius:11px;background:var(--soft)}
+.ba-item.good{background:var(--acc-bg)}
+.ba-item.live{background:var(--warn-bg);color:var(--warn-txt)}
+.ba-label{font-weight:700;display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.slider-box{margin-top:12px;background:var(--soft);padding:13px;border-radius:14px}
+.slider-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.slider-head b{font-size:18px;color:var(--acc-txt)}
+input[type=range]{width:100%;accent-color:var(--acc);cursor:pointer}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.calc-cell{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:10px}
+.calc-cell b{display:block;font-size:15.5px;color:var(--txt)}
+.calc-cell span{font-size:12px;color:var(--mut)}
+.step-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--acc-txt);background:var(--acc-bg);padding:3px 9px;border-radius:8px;margin-bottom:6px}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ext{font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--acc-bg);color:var(--acc-txt);flex-shrink:0}
+.doc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px 12px;
+  border-radius:11px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--brd);
+  background:var(--soft);color:var(--txt);transition:.15s;text-align:center
+}
+.btn.primary{background:var(--acc);color:#fff;border-color:transparent}
+html[data-theme="dark"] .btn.primary{color:#082f49}
+.meta{font-size:12.5px;color:var(--acc-txt);font-weight:600;margin-bottom:6px}
+.cta-bar{
+  position:fixed;left:0;right:0;bottom:0;padding:10px 14px;
+  background:var(--card);border-top:1px solid var(--brd);display:flex;justify-content:center;z-index:20
+}
+.cta-bar .btn{width:100%;max-width:560px;padding:12px;font-size:14px}
+body.in-tg .cta-bar{display:none}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <img src="./avatar.png" alt="Владислав Андрианов">
+      <div>
+        <div class="badge">● Витрина работает 24/7 в облаке</div>
+        <h1>Владислав Андрианов</h1>
+        <div class="role">HR Generalist / HRBP / Руководитель отдела персонала</div>
+      </div>
+    </div>
+    <p class="intro">Больше 6 лет работаю в HR и выстраиваю процессы в компаниях до 450 человек. Рутину я автоматизировал своими шаблонами и расчётами, чтобы основное время отдавать живому подбору, руководителям и команде.</p>
+    <div class="metrics">
+      <div class="metric"><b>6+ лет в HR</b><span>офис, производство, розница, IT</span></div>
+      <div class="metric"><b>до 450 человек</b><span>масштаб команд в работе</span></div>
+      <div class="metric"><b>99% вежливость</b><span>живой ответ каждому на hh.ru</span></div>
+      <div class="metric"><b>в течение суток</b><span>скорость разбора откликов</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" type="button" data-tab="approach">Подход</button>
+    <button class="tab" type="button" data-tab="plan90">90 дней</button>
+    <button class="tab" type="button" data-tab="files">Файлы (5)</button>
+    <button class="tab" type="button" data-tab="cases">Опыт</button>
+  </nav>
+
+  <section class="pane active" id="pane-approach"><article class="card">
+      <h2>Разобрать 100–150 откликов на вакансию</h2>
+      <div class="ba-row">
+        <div class="ba-item"><span class="ba-label">Как обычно бывает</span>Целый день чтения подряд, устаёт глаз, сильные кандидаты ждут ответа по 3–4 дня и уходят.</div>
+        <div class="ba-item good"><span class="ba-label">Как устроено у меня</span>Около 20 минут на первичную сортировку по фактам опыта и вежливый ответ каждому кандидату в течение суток.</div>
+        <div class="ba-item live"><span class="ba-label">Только лично и живьём</span>Собеседования, проверку рекомендаций с прошлых мест и обсуждение условий веду только лично с руководителем.</div>
+      </div>
+    </article>
+<article class="card">
+      <h2>Посчитать зарплатный фонд, налоги и вилки</h2>
+      <div class="ba-row">
+        <div class="ba-item"><span class="ba-label">Как обычно бывает</span>Прикидки «на глаз плюс 30%», ошибки в таблицах и сюрпризы для бюджета.</div>
+        <div class="ba-item good"><span class="ba-label">Как устроено у меня</span>Точный расчёт за 20 минут со всеми налогами РФ 2026–2027 (5 ступеней НДФЛ и взносы), графиками смен и проверкой рынка.</div>
+        <div class="ba-item live"><span class="ba-label">Только лично и живьём</span>Решения по зарплатам конкретных людей и сложные разговоры о повышении всегда обсуждаем живьём.</div>
+      </div>
+    </article>
+<article class="card">
+      <h2>Проверить договоры с самозанятыми и отпуска в 1С</h2>
+      <div class="ba-row">
+        <div class="ba-item"><span class="ba-label">Как обычно бывает</span>Вспоминают только перед проверкой или когда сотрудник уже накопил 60 дней отпуска и увольняется.</div>
+        <div class="ba-item good"><span class="ba-label">Как устроено у меня</span>За пару минут вижу по выгрузке из 1С перекосы по отпускам, а черновики договоров сразу проверяю на частые ошибки.</div>
+        <div class="ba-item live"><span class="ba-label">Только лично и живьём</span>Финальные документы обязательно вычитывает юрист, а все официальные приказы проводятся строго в 1С.</div>
+      </div>
+    </article>
+<article class="card">
+      <h2>Собрать понятный отчёт директору за месяц</h2>
+      <div class="ba-row">
+        <div class="ba-item"><span class="ba-label">Как обычно бывает</span>Два дня ручного сведения цифр из разных таблиц перед планёркой.</div>
+        <div class="ba-item good"><span class="ba-label">Как устроено у меня</span>За 15 минут готова ясная сводка на 2 страницы: кто вышел, сколько стоит подбор, где риск ухода людей и что делаем дальше.</div>
+        <div class="ba-item live"><span class="ba-label">Только лично и живьём</span>Выводы и живая работа с руководителями отделов за каждым числом — всегда моя личная ответственность.</div>
+      </div>
+    </article></section>
+
+  <section class="pane" id="pane-plan90">
+    <article class="card">
+      <h2>Польза для вашей компании без иллюзий</h2>
+      <p>Подвигайте ползунок под размер вашей команды — покажу честную оценку времени и денег без рекламных обещаний.</p>
+      <div class="slider-box">
+        <div class="slider-head"><span>Штат компании</span><b id="hc-val">250 человек</b></div>
+        <input id="hc-range" type="range" min="50" max="500" step="25" value="250">
+        <div class="calc-grid">
+          <div class="calc-cell"><b id="hours-val">~36 ч в месяц</b><span>освобождается от ручных таблиц на живую работу с людьми</span></div>
+          <div class="calc-cell"><b id="money-val">~540 тыс. ₽ в год</b><span>экономия, если удержать хотя бы 3 новичков на испытательном</span></div>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <span class="step-tag">Дни 1–30</span>
+      <h2>Порядок в горящих вакансиях и кадровых рисках</h2>
+      <p>Разбираю текущие воронки подбора, настраиваю ответ кандидатам в течение суток, по выгрузке из 1С смотрю накопленные отпуска и проверяю договоры с самозанятыми вместе с юристом.</p>
+    </article>
+    <article class="card">
+      <span class="step-tag">Дни 31–60</span>
+      <h2>Понятная адаптация новичков и прозрачные вилки</h2>
+      <p>Ввожу простые планы на испытательный срок (30/60/90 дней) для каждого отдела и оцифровываю зарплатный фонд со всеми налогами 2026–2027 без ручных ошибок.</p>
+    </article>
+    <article class="card">
+      <span class="step-tag">Дни 61–90</span>
+      <h2>Удержание ключевых людей и спокойная аналитика</h2>
+      <p>Вместе с руководителями отмечаем, на ком держатся критичные участки, готовим дублёров и раз в месяц даём директору ясную сводку на 2 страницы.</p>
+    </article>
+  </section>
+
+  <section class="pane" id="pane-files"><article class="card">
+      <div class="doc-top">
+        <h2>План первых 90 дней в компании</h2>
+        <span class="ext">PDF</span>
+      </div>
+      <p>План первых 90 дней и расчёт пользы для бизнеса. На синтетическом примере компании без личных данных.</p>
+      <div class="doc-actions">
+        <a class="btn primary" href="./files/plan-90-days.pdf" target="_blank" rel="noopener">Открыть файл</a>
+        <button class="btn" type="button" data-bot-start="doc_01">Прислать в чат</button>
+      </div>
+    </article>
+<article class="card">
+      <div class="doc-top">
+        <h2>Расчёт зарплат и налогов 2026-2027</h2>
+        <span class="ext">PDF</span>
+      </div>
+      <p>Расчёт зарплатного фонда, налогов 2026–2027 и структуры отделов. На синтетическом примере компании без личных данных.</p>
+      <div class="doc-actions">
+        <a class="btn primary" href="./files/fot-taxes-2026-2027.pdf" target="_blank" rel="noopener">Открыть файл</a>
+        <button class="btn" type="button" data-bot-start="doc_02">Прислать в чат</button>
+      </div>
+    </article>
+<article class="card">
+      <div class="doc-top">
+        <h2>Проверка кадровых рисков и договоров</h2>
+        <span class="ext">PDF</span>
+      </div>
+      <p>Проверка кадровых рисков: ТК РФ, 152-ФЗ, самозанятые и отпуска в 1С. На синтетическом примере компании без личных данных.</p>
+      <div class="doc-actions">
+        <a class="btn primary" href="./files/legal-risks-check.pdf" target="_blank" rel="noopener">Открыть файл</a>
+        <button class="btn" type="button" data-bot-start="doc_03">Прислать в чат</button>
+      </div>
+    </article>
+<article class="card">
+      <div class="doc-top">
+        <h2>Удержание ключевых людей и резерв</h2>
+        <span class="ext">PDF</span>
+      </div>
+      <p>Как удержать ключевых сотрудников и подготовить дублёров. На синтетическом примере компании без личных данных.</p>
+      <div class="doc-actions">
+        <a class="btn primary" href="./files/retention-reserve.pdf" target="_blank" rel="noopener">Открыть файл</a>
+        <button class="btn" type="button" data-bot-start="doc_04">Прислать в чат</button>
+      </div>
+    </article>
+<article class="card">
+      <div class="doc-top">
+        <h2>Рабочая таблица HR (подбор, зарплаты, адаптация)</h2>
+        <span class="ext">EXCEL</span>
+      </div>
+      <p>Живая рабочая таблица Excel с формулами. На синтетическом примере компании без личных данных.</p>
+      <div class="doc-actions">
+        <a class="btn primary" href="./files/hr-work-tracker.xlsx" target="_blank" rel="noopener">Открыть файл</a>
+        <button class="btn" type="button" data-bot-start="doc_05">Прислать в чат</button>
+      </div>
+    </article></section>
+
+  <section class="pane" id="pane-cases">
+    <article class="card">
+      <div class="meta">2023–2025 · Около 400 человек: офис, склад, производство, розница</div>
+      <h2>ГК «Виктория» — HR Generalist (в команде со мной работали рекрутер и HR-специалист)</h2>
+      <p style="margin-top:6px;color:var(--txt)">Выстроил работу с людьми с нуля: понятные требования к ролям, вилки зарплат, адаптацию и регулярные встречи один на один. Вёл параллельно 15–20 вакансий, а на открытие нового супермаркета (2 400 м²) мы за две недели вывели 45 человек в две смены. Поднял индекс вежливости на hh.ru с 28% до 99%, настроил автовыгрузку вакансий на Авито (60–70 откликов в день без ручной рутины) и запустил учёт смен по пропускам для бухгалтерии.</p>
+    </article>
+<article class="card">
+      <div class="meta">2025–2026 · Около 450 человек, 4 производственных и технических направления</div>
+      <h2>HD LED TECH — HR-менеджер в единственном числе</h2>
+      <p style="margin-top:6px;color:var(--txt)">За первые три недели закрыл 8 сложных позиций: руководителей, финансистов, инженеров и B2B-продажников. Навёл порядок в адаптации на испытательном сроке, договорах с самозанятыми и подрядчиками, должностных инструкциях и структуре отделов. Индекс вежливости на hh.ru вырос с 36% до 99%.</p>
+    </article>
+<article class="card">
+      <div class="meta">2026 · IT-сервис для маркетинговых и веб-команд</div>
+      <h2>EXSTRU — HRBP / развитие команд и автоматизация процессов</h2>
+      <p style="margin-top:6px;color:var(--txt)">С нуля собрал понятный процесс отбора и ввода в работу новых команд по чек-листам, настроил воронки в CRM без дублей и потери заявок, ставил задачи разработчикам. Там же собрал в единую систему свои рабочие шаблоны, калькуляторы зарплат и проверок, которые использую в ежедневной работе.</p>
+    </article>
+    <article class="card">
+      <h2>Прямая связь со мной</h2>
+      <p style="color:var(--txt);margin-bottom:10px">Буду рад живому разговору или короткой встрече в Zoom / в офисе в Москве.</p>
+      <div class="doc-actions">
+        <button class="btn primary" type="button" data-bot-start="write">Написать в боте</button>
+        <a class="btn" href="https://t.me/novatech_hr_desk_bot" target="_blank" rel="noopener">Пример бота для команды</a>
+      </div>
+      <p style="margin-top:10px;font-size:13px">Телефон: <b>+7 (926) 439-54-77</b><br>Почта: <b>vladislavmoskva2002@gmail.com</b></p>
+    </article>
+  </section>
+</main>
+
+<div class="cta-bar">
+  <button class="btn primary" type="button" data-bot-start="write">✉️ Написать Владиславу в Telegram</button>
+</div>
+
+<script>
+(function(){
+  const BOT_URL = "https://t.me/vladislav_hros_bot";
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const hasTg = Boolean(tg && tg.initData !== undefined && tg.platform && tg.platform !== 'unknown');
+
+  if (tg) {
+    try { tg.ready(); tg.expand(); } catch (_) {}
+    if (tg.colorScheme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+
+  function openBotStart(param) {
+    const url = BOT_URL + '?start=' + encodeURIComponent(param);
+    if (hasTg && typeof tg.openTelegramLink === 'function') {
+      tg.openTelegramLink(url);
+      setTimeout(() => { try { tg.close(); } catch (_) {} }, 120);
+    } else {
+      window.open(url, '_blank', 'noopener');
+    }
+  }
+
+  if (hasTg && tg.MainButton) {
+    document.body.classList.add('in-tg');
+    tg.MainButton.setText('Написать Владиславу в Telegram');
+    tg.MainButton.onClick(() => openBotStart('write'));
+    tg.MainButton.show();
+  }
+
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.pane').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      const pane = document.getElementById('pane-' + btn.dataset.tab);
+      if (pane) pane.classList.add('active');
+      if (tg && tg.HapticFeedback) try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('[data-bot-start]').forEach((el) => {
+    el.addEventListener('click', () => openBotStart(el.getAttribute('data-bot-start')));
+  });
+
+  const range = document.getElementById('hc-range');
+  const hcVal = document.getElementById('hc-val');
+  const hoursVal = document.getElementById('hours-val');
+  const moneyVal = document.getElementById('money-val');
+  function updateCalc() {
+    const hc = Number(range.value) || 250;
+    const hrs = Math.round(18 + hc * 0.072);
+    const savedPeople = Math.max(1, Math.round(hc / 85));
+    const savedRubK = savedPeople * 180;
+    hcVal.textContent = hc + ' человек';
+    hoursVal.textContent = '~' + hrs + ' ч в месяц';
+    moneyVal.textContent = savedRubK >= 1000
+      ? '~' + (savedRubK / 1000).toFixed(1).replace('.0', '') + ' млн ₽ в год'
+      : '~' + savedRubK + ' тыс. ₽ в год';
+    moneyVal.nextElementSibling.textContent =
+      'экономия на повторном поиске при удержании ' + savedPeople + (savedPeople === 1 ? ' новичка' : ' новичков') + ' на испытательном';
+  }
+  if (range) {
+    range.addEventListener('input', updateCalc);
+    updateCalc();
+  }
+})();
+</script>
+</body>
+</html>
